@@ -1,3 +1,6 @@
+https://impostore-tau.vercel.app/
+
+
 # 🕵️ Impostore
 
 Gioco di società online: tutti ricevono la stessa parola segreta, tranne l'**impostore**.
