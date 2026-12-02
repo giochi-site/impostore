@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#14111f">
+  <meta name="description" content="Impostore: il gioco di società online in cui tutti conoscono la parola segreta... tranne uno.">
+  <title>Impostore</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🕵️</text></svg>">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main id="app">
+    <div id="toast" class="toast hidden"></div>
+
+    <!-- HOME -->
+    <section id="screen-home" class="screen active">
+      <header class="hero">
+        <div class="logo">🕵️</div>
+        <h1>Impostore</h1>
+        <p class="tagline">Tutti conoscono la parola segreta. Tranne uno.</p>
+      </header>
+
+      <div class="card">
+        <label class="field-label" for="home-name">Il tuo nome</label>
+        <input id="home-name" type="text" placeholder="Es. Giulia" maxlength="20" autocomplete="nickname">
+      </div>
+
+      <div class="card">
+        <h2>Nuova stanza</h2>
+        <button id="btn-create" class="btn btn-primary btn-big">Crea una stanza</button>
+      </div>
+
+      <div class="card">
+        <h2>Entra in una stanza</h2>
+        <form id="join-form" class="row">
+          <input id="home-code" type="text" placeholder="CODICE" maxlength="4" autocomplete="off" autocapitalize="characters" class="code-input">
+          <button type="submit" class="btn btn-small">Entra</button>
+        </form>
+      </div>
+
+      <details class="card rules">
+        <summary>Come si gioca</summary>
+        <ol>
+          <li>Uno crea la stanza e condivide il codice: ognuno entra dal proprio telefono.</li>
+          <li>Tutti ricevono la stessa <strong>parola segreta</strong>, tranne l'<strong>impostore</strong>, che non la conosce.</li>
+          <li>A giro, ognuno dice <strong>una parola</strong> collegata alla parola segreta: chiara abbastanza da farsi riconoscere, ma senza svelarla all'impostore.</li>
+          <li>L'impostore bluffa e cerca di capire la parola.</li>
+          <li>Poi ognuno <strong>vota</strong> dal proprio telefono chi è l'impostore.</li>
+          <li>Se l'impostore viene scoperto ha un'ultima possibilità: se indovina la parola, vince lui!</li>
+        </ol>
+        <p class="hint">Punti: +1 a ogni civile se vincono i civili, +2 all'impostore se vince lui.</p>
+      </details>
+    </section>
+
+    <!-- LOBBY -->
+    <section id="screen-lobby" class="screen">
+      <div class="room-head">
+        <div>
+          <p class="step-label left">Codice stanza</p>
+          <div class="room-code" id="lobby-code"></div>
+        </div>
+        <button id="btn-share" class="btn btn-small">Invita 🔗</button>
+      </div>
+
+      <div class="card">
+        <h2>Giocatori <span id="lobby-count" class="badge">0</span></h2>
+        <ul id="lobby-players" class="players"></ul>
+        <p class="hint" id="lobby-hint"></p>
+      </div>
+
+      <div id="host-settings" class="card">
+        <h2>Impostazioni</h2>
+        <div class="setting">
+          <span>Impostori</span>
+          <div class="stepper">
+            <button type="button" class="btn-step" data-setting="impostors" data-step="-1">−</button>
+            <output id="set-impostors">1</output>
+            <button type="button" class="btn-step" data-setting="impostors" data-step="1">+</button>
+          </div>
+        </div>
+        <div class="setting">
+          <span>Timer discussione (min, 0 = off)</span>
+          <div class="stepper">
+            <button type="button" class="btn-step" data-setting="timer" data-step="-1">−</button>
+            <output id="set-timer">3</output>
+            <button type="button" class="btn-step" data-setting="timer" data-step="1">+</button>
+          </div>
+        </div>
+        <label class="setting toggle">
+          <span>L'impostore vede la categoria</span>
+          <input type="checkbox" id="set-hint">
+          <span class="switch"></span>
+        </label>
+        <p class="field-label">Categorie</p>
+        <div id="set-categories" class="chips"></div>
+      </div>
+
+      <div id="guest-settings" class="card hidden">
+        <h2>Impostazioni</h2>
+        <p class="hint" id="guest-settings-text"></p>
+      </div>
+
+      <button id="btn-start" class="btn btn-primary btn-big">Inizia la partita</button>
+      <p id="lobby-wait" class="hint center hidden">In attesa che <strong id="host-name"></strong> avvii la partita…</p>
+      <button class="btn btn-ghost btn-leave">Esci dalla stanza</button>
+    </section>
+
+    <!-- PLAYING -->
+    <section id="screen-playing" class="screen">
+      <p class="step-label" id="play-round"></p>
+      <div id="play-spectator" class="center-block hidden">
+        <div class="big-emoji">⏳</div>
+        <h2 class="center">Partita in corso</h2>
+        <p class="hint">Entrerai nel prossimo round.</p>
+      </div>
+      <div id="play-active">
+        <button id="role-card" class="role-card covered" type="button">
+          <span class="role-cover">👆 Tocca per vedere il tuo ruolo<br><small>Assicurati che nessuno guardi</small></span>
+          <span class="role-content">
+            <span class="role-label" id="role-label"></span>
+            <span class="role-word" id="role-word"></span>
+            <span class="role-sub" id="role-sub"></span>
+            <small class="role-hide">Tocca di nuovo per nascondere</small>
+          </span>
+        </button>
+        <div class="card center">
+          <p class="hint top0">Inizia a parlare</p>
+          <h2 class="first-player" id="first-player"></h2>
+          <p class="hint">Poi in senso orario: ognuno dice una parola collegata alla parola segreta.</p>
+        </div>
+      </div>
+      <div id="timer" class="timer hidden"><span id="timer-display">3:00</span></div>
+      <button id="btn-to-vote" class="btn btn-primary btn-big">Andiamo al voto</button>
+      <p id="play-wait" class="hint center hidden">Quando avete finito, l'host aprirà la votazione.</p>
+    </section>
+
+    <!-- VOTING -->
+    <section id="screen-voting" class="screen">
+      <h1 class="center">Chi è l'impostore?</h1>
+      <p class="hint center" id="vote-status"></p>
+      <ul id="vote-list" class="vote-list"></ul>
+      <p class="hint center" id="vote-mine"></p>
+      <button id="btn-force" class="btn btn-ghost btn-big hidden">Chiudi la votazione ora</button>
+    </section>
+
+    <!-- GUESSING -->
+    <section id="screen-guessing" class="screen">
+      <div class="center-block">
+        <div class="big-emoji">🎯</div>
+        <h1 id="guess-title"></h1>
+        <div id="guess-form-wrap" class="hidden">
+          <p>Sei stato scoperto! Ultima possibilità: qual è la parola segreta?</p>
+          <form id="guess-form" class="row">
+            <input id="guess-input" type="text" placeholder="La parola è…" maxlength="40" autocomplete="off">
+            <button type="submit" class="btn btn-primary btn-small">Prova</button>
+          </form>
+        </div>
+        <p id="guess-wait" class="hint hidden">Sta cercando di indovinare la parola segreta…</p>
+        <button id="btn-skip-guess" class="btn btn-ghost hidden">Salta (impostore assente)</button>
+      </div>
+    </section>
+
+    <!-- RESULT -->
+    <section id="screen-result" class="screen">
+      <div class="center-block small-top">
+        <div class="big-emoji" id="result-emoji"></div>
+        <h1 id="result-title"></h1>
+        <p id="result-text"></p>
+      </div>
+      <div class="card center">
+        <p class="hint top0">La parola segreta era</p>
+        <h2 class="secret" id="result-word"></h2>
+        <p class="hint" id="result-category"></p>
+      </div>
+      <div class="card">
+        <h2>Voti</h2>
+        <ul id="result-votes" class="players"></ul>
+      </div>
+      <div class="card">
+        <h2>Classifica <button id="btn-reset-scores" class="link hidden">azzera</button></h2>
+        <ol id="score-list" class="score-list"></ol>
+      </div>
+      <button id="btn-again" class="btn btn-primary btn-big">Nuova partita</button>
+      <button id="btn-lobby" class="btn btn-big">Torna alla lobby</button>
+      <p id="result-wait" class="hint center hidden">In attesa che l'host avvii un nuovo round…</p>
+      <button class="btn btn-ghost btn-leave">Esci dalla stanza</button>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>

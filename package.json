@@ -1,0 +1,13 @@
+{
+  "name": "impostore",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Impostore: gioco di società online multiplayer",
+  "type": "module",
+  "scripts": {
+    "dev": "node dev-server.js"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}
