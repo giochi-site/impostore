@@ -12,8 +12,12 @@ async function readBody(req) {
   return raw ? JSON.parse(raw) : {};
 }
 
+// Identifica il deploy: se cambia, i client ricaricano la pagina per avere il codice nuovo.
+const BUILD = process.env.VERCEL_GIT_COMMIT_SHA || process.env.VERCEL_DEPLOYMENT_ID || String(Date.now());
+
 function send(res, status, data) {
   res.statusCode = status;
+  res.setHeader("X-Build", BUILD);
   res.setHeader("Content-Type", "application/json; charset=utf-8");
   res.setHeader("Cache-Control", "no-store");
   res.end(JSON.stringify(data));

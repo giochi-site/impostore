@@ -21,6 +21,18 @@
     else localStorage.removeItem(SESSION_KEY);
   }
 
+  // ---------- Aggiornamenti ----------
+  // Se nel frattempo è stata pubblicata una nuova versione, ricarica la pagina
+  // (la sessione è nel localStorage, quindi si rientra subito nella stessa stanza).
+  let knownBuild = null;
+  function checkBuild(build) {
+    if (!build) return;
+    if (!knownBuild) { knownBuild = build; return; }
+    if (build === knownBuild || sessionStorage.getItem("impostore:reloadedFor") === build) return;
+    sessionStorage.setItem("impostore:reloadedFor", build);
+    location.reload();
+  }
+
   // ---------- API ----------
   async function api(method, payload) {
     const opts = { method, headers: { "Content-Type": "application/json" } };
@@ -28,6 +40,7 @@
     if (method === "GET") url += "?" + new URLSearchParams(payload);
     else opts.body = JSON.stringify(payload);
     const r = await fetch(url, opts);
+    checkBuild(r.headers.get("X-Build"));
     const data = await r.json().catch(() => ({ error: "Risposta non valida dal server." }));
     if (!r.ok) {
       const err = new Error(data.error || "Errore");
