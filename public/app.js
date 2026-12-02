@@ -212,37 +212,15 @@
     show("playing");
   }
 
-  let lastBuzzTurn = null;
   function renderTurn() {
     const g = state.game;
-    const n = g.order.length;
-    if (!n) return;
-    const pos = g.turn % n;
-    const giro = Math.floor(g.turn / n) + 1;
-    const speaker = g.order[pos];
-    const mine = speaker === state.me;
-    const banner = $("turn-banner");
-    banner.classList.toggle("mine", mine);
-    $("turn-label").textContent = `Giro ${giro} · ${mine ? "è il tuo turno!" : "ora parla"}`;
-    $("turn-name").textContent = mine ? "🎤 Tocca a TE!" : `🎤 ${nameOf(speaker)}`;
-    const next = $("btn-next-turn");
-    toggle("btn-next-turn", mine || isHost());
-    next.textContent = mine ? "Fatto, ho detto la mia parola ✓" : `Passa al prossimo (salta ${nameOf(speaker)})`;
-    next.classList.toggle("btn-primary", mine);
-    next.classList.toggle("btn-ghost", !mine);
-
-    const key = `${state.round}:${g.turn}`;
-    if (mine && lastBuzzTurn !== key && navigator.vibrate) navigator.vibrate(200);
-    lastBuzzTurn = key;
-
     const ol = $("turn-order");
     ol.innerHTML = "";
     g.order.forEach((id, i) => {
       const li = document.createElement("li");
-      li.className = i < pos ? "done" : i === pos ? "current" : "";
+      if (id === state.me) li.className = "me";
       li.textContent = nameOf(id) + (id === state.me ? " (tu)" : "");
-      if (i < pos) li.appendChild(tag("ok", "✓"));
-      if (i === pos) li.appendChild(tag("now", "sta parlando"));
+      if (i === 0) li.appendChild(tag("now", "inizia"));
       ol.appendChild(li);
     });
   }
@@ -421,7 +399,6 @@
   $("btn-start").onclick = () => action("start");
   $("btn-again").onclick = () => action("start");
   $("btn-lobby").onclick = () => action("backToLobby");
-  $("btn-next-turn").onclick = () => action("nextTurn", { turn: state.game.turn });
   $("btn-to-vote").onclick = () => action("toVote");
   $("btn-force").onclick = () => { if (confirm("Chiudere la votazione con i voti attuali?")) action("forceResolve"); };
   $("btn-skip-guess").onclick = () => action("skipGuess");
