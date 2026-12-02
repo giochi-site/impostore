@@ -217,3 +217,26 @@ input[type=text]:focus { border-color: var(--accent2); }
 .role-hide { display: block; color: var(--muted); margin-top: 16px; }
 .first-player { font-size: 1.8rem; justify-content: center; margin: 4px 0; }
 .timer { margin-top: 8px; }
+
+/* ---------- Turni ---------- */
+.turn-banner {
+  position: sticky; top: 8px; z-index: 5;
+  display: block; text-align: center;
+  background: var(--card); border: 2px solid var(--line); border-radius: 20px;
+  padding: 14px 16px 10px; margin: 10px 0 4px;
+  box-shadow: 0 8px 24px #0006;
+}
+.turn-banner .turn-label { display: block; color: var(--muted); font-size: .85rem; text-transform: uppercase; letter-spacing: 1.5px; }
+.turn-banner .turn-name { display: block; font-size: 2rem; font-weight: 800; margin: 4px 0 6px; word-break: break-word; }
+.turn-banner.mine { border-color: var(--accent); background: linear-gradient(135deg, #ff4d6d40, #7c5cff40); animation: pulse 1.4s ease-in-out infinite; }
+.turn-banner .btn-big { margin: 6px 0 4px; }
+@keyframes pulse { 50% { box-shadow: 0 0 0 6px #ff4d6d33, 0 8px 24px #0006; } }
+
+.turn-order { margin: 0; padding-left: 0; list-style: none; counter-reset: t; }
+.turn-order li { counter-increment: t; display: flex; align-items: center; gap: 8px; padding: 9px 10px; border-radius: 10px; }
+.turn-order li::before { content: counter(t); width: 24px; height: 24px; border-radius: 50%; background: var(--bg2); display: grid; place-items: center; font-size: .8rem; color: var(--muted); }
+.turn-order li.done { color: var(--muted); }
+.turn-order li.current { background: rgba(255, 77, 109, .18); font-weight: 700; }
+.turn-order li.current::before { background: var(--accent); color: #fff; }
+.tag.ok { background: none; color: var(--ok); }
+.tag.now { margin-left: auto; background: var(--accent); color: #fff; }

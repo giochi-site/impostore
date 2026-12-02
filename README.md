@@ -8,6 +8,7 @@ A turno ognuno dice una parola collegata, poi si vota chi è l'impostore — ogn
 - Un giocatore crea una **stanza** e condivide il codice di 4 lettere (o il link "Invita").
 - L'host sceglie numero di impostori, timer, categorie e se l'impostore vede la categoria.
 - Ognuno vede il proprio ruolo sul proprio telefono (tocca per mostrarlo/nasconderlo).
+- Su tutti i telefoni si vede **a chi tocca parlare** e l'ordine del giro; chi ha parlato tocca "Fatto" e il turno passa al successivo (l'host può saltare chi è assente).
 - Si vota dal telefono; se l'impostore viene scoperto può tentare di indovinare la parola.
 - Punti: +1 a ogni civile se vincono i civili, +2 all'impostore se vince lui.
 

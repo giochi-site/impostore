@@ -44,7 +44,7 @@
         <ol>
           <li>Uno crea la stanza e condivide il codice: ognuno entra dal proprio telefono.</li>
           <li>Tutti ricevono la stessa <strong>parola segreta</strong>, tranne l'<strong>impostore</strong>, che non la conosce.</li>
-          <li>A giro, ognuno dice <strong>una parola</strong> collegata alla parola segreta: chiara abbastanza da farsi riconoscere, ma senza svelarla all'impostore.</li>
+          <li>A turno (l'app mostra a tutti chi deve parlare), ognuno dice <strong>una parola</strong> collegata alla parola segreta: chiara abbastanza da farsi riconoscere, ma senza svelarla all'impostore.</li>
           <li>L'impostore bluffa e cerca di capire la parola.</li>
           <li>Poi ognuno <strong>vota</strong> dal proprio telefono chi è l'impostore.</li>
           <li>Se l'impostore viene scoperto ha un'ultima possibilità: se indovina la parola, vince lui!</li>
@@ -114,6 +114,11 @@
         <h2 class="center">Partita in corso</h2>
         <p class="hint">Entrerai nel prossimo round.</p>
       </div>
+      <div id="turn-banner" class="turn-banner">
+        <span class="turn-label" id="turn-label"></span>
+        <span class="turn-name" id="turn-name"></span>
+        <button id="btn-next-turn" class="btn btn-big hidden" type="button">Fatto, ho detto la mia parola ✓</button>
+      </div>
       <div id="play-active">
         <button id="role-card" class="role-card covered" type="button">
           <span class="role-cover">👆 Tocca per vedere il tuo ruolo<br><small>Assicurati che nessuno guardi</small></span>
@@ -124,10 +129,10 @@
             <small class="role-hide">Tocca di nuovo per nascondere</small>
           </span>
         </button>
-        <div class="card center">
-          <p class="hint top0">Inizia a parlare</p>
-          <h2 class="first-player" id="first-player"></h2>
-          <p class="hint">Poi in senso orario: ognuno dice una parola collegata alla parola segreta.</p>
+        <div class="card">
+          <h2>Ordine di parola</h2>
+          <ol id="turn-order" class="turn-order"></ol>
+          <p class="hint">Ognuno dice una parola collegata alla parola segreta, poi tocca "Fatto". Si possono fare più giri.</p>
         </div>
       </div>
       <div id="timer" class="timer hidden"><span id="timer-display">3:00</span></div>
