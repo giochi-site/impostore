@@ -44,6 +44,11 @@ o finestre in incognito (la sessione è salvata nel `localStorage`).
 2. Nel progetto → **Storage** → **Upstash for Redis** (dal Marketplace, piano gratuito) → crea il database e collegalo al progetto.
    Vercel aggiunge da solo le variabili `KV_REST_API_URL` e `KV_REST_API_TOKEN`
    (funzionano anche `UPSTASH_REDIS_REST_URL` / `UPSTASH_REDIS_REST_TOKEN`).
-3. **Redeploy**. Ogni push su `main` verrà pubblicato automaticamente.
+   Se in fase di collegamento imposti un prefisso personalizzato (es. `STORAGE_`), va bene lo stesso.
+3. **Redeploy** (Deployments → ultimo deploy → ⋯ → Redeploy): le variabili valgono solo per i deploy fatti
+   *dopo* il collegamento. Ogni push su `main` verrà poi pubblicato automaticamente.
+
+Se il sito dice "Database non configurato", il messaggio elenca i nomi delle variabili Redis che vede:
+se c'è solo `REDIS_URL` hai creato un Redis non-Upstash, crea invece **Upstash for Redis**.
 
 > Senza Redis il sito si apre ma le stanze non funzionano in modo affidabile: ogni funzione serverless ha la propria memoria.

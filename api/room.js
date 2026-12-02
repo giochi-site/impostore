@@ -2,7 +2,7 @@
 //   GET  /api/room?code=ABCD&playerId=..&token=..&since=<versione>  → stato della stanza
 //   POST /api/room  { action: "create" | "join" | <azione>, ... }   → crea/entra/agisce
 import { create, join, act, getState } from "../lib/game.js";
-import { usingRedis } from "../lib/store.js";
+import { usingRedis, redisEnvNames } from "../lib/store.js";
 
 async function readBody(req) {
   if (req.body && typeof req.body === "object") return req.body;
@@ -22,7 +22,10 @@ function send(res, status, data) {
 export default async function handler(req, res) {
   try {
     if (process.env.VERCEL && !usingRedis) {
-      return send(res, 503, { error: "Database non configurato: collega Upstash Redis al progetto Vercel (vedi README)." });
+      const seen = redisEnvNames.length ? ` Variabili trovate: ${redisEnvNames.join(", ")}.` : " Nessuna variabile Redis trovata.";
+      return send(res, 503, {
+        error: "Database non configurato: collega Upstash Redis al progetto Vercel e rifai il deploy (vedi README)." + seen,
+      });
     }
     if (req.method === "GET") {
       const q = req.query || Object.fromEntries(new URL(req.url, "http://x").searchParams);
