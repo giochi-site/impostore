@@ -57,7 +57,7 @@
       state = null;
       show("home");
     }
-    toast(e.message || "Errore di connessione.");
+    toast(e.message || "Errore di connessione.", e.status === 410 ? 7000 : 3500);
   }
 
   // ---------- Polling ----------
@@ -331,12 +331,12 @@
 
   // ---------- Toast ----------
   let toastTimer;
-  function toast(msg) {
+  function toast(msg, ms = 3500) {
     const t = $("toast");
     t.textContent = msg;
     t.classList.remove("hidden");
     clearTimeout(toastTimer);
-    toastTimer = setTimeout(() => t.classList.add("hidden"), 3500);
+    toastTimer = setTimeout(() => t.classList.add("hidden"), ms);
   }
 
   // ---------- Eventi ----------
@@ -412,7 +412,10 @@
 
   document.querySelectorAll(".btn-leave").forEach((b) => {
     b.onclick = async () => {
-      if (!confirm("Vuoi uscire dalla stanza?")) return;
+      const msg = state && isHost()
+        ? "Sei l'host: se esci la stanza si chiude per tutti. Vuoi uscire?"
+        : "Vuoi uscire dalla stanza?";
+      if (!confirm(msg)) return;
       try { await api("POST", { ...session, action: "leave" }); } catch { /* ignora */ }
       stopPolling();
       saveSession(null);
